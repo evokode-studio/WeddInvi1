@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta para configurar el viewport y que sea responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--Cargar Fuentes-->
+    <link rel="stylesheet" href="./assets/fonts/fontawesome-free-6.1.2-web/css/all.min.css">
+    <link rel="stylesheet" href="./assets/fonts/dmsans/dmsans.css">
+    <link rel="stylesheet" href="./assets/fonts/ephesis/ephesis.css">
+    <!--Cargar Estilos-->
+    <link rel="stylesheet" href="./assets/css/reset.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <!--Cargar JS-->
+    <script src="./assets/js/menu-mobile.js" defer></script>
+    <script src="./assets/js/countdown.js"></script>
+    <script src="./assets/js/rsvp.js"></script>
+    <script src="./assets/js/trivia.js"></script>
+    <script src="./assets/js/faqs.js"></script>
+    <script src="./assets/js/copy-bank.js"></script>
+    <script src="./assets/js/message.js" type="module"></script>
+    <!-- Título único y descriptivo -->
+    <title>Fernando & Susana | 4Ever</title>
+
+    <!-- Autor -->
+    <meta name="author" content="Fer & Susy">
+
+    <!-- Enlace al favicon -->
+    <link rel="icon" href="./assets/img/favi.png" type="image/x-icon">
+
+</head>
+
+
+<body>
+
+    <!--MENU RESPONSIVE-->
+    <div class="menu-mobile">
+        <div class="menu-mobile__content">
+            <section class="menu-mobile__top">
+                <p class="menu-mobile__date">12 Jun</p>
+                <p class="menu-mobile__couple">F & S</p>
+                <i class="fa-solid fa-x menu-mobile__close"></i>
+            </section>.
+
+            <section class="menu-mobile__middle">
+                <a class="menu-mobile__middle-link" href="#">Preguntas Frecuentes</a>
+                <a class="menu-mobile__middle-link" href="#">Asientos</a>
+                <a class="menu-mobile__middle-link" href="#">Contacto</a>
+
+            </section>
+            <section class="menu-mobile__bottom">
+                <a class="menu-mobile__bottom-link" href="#">Confirmar</a>
+            </section>
+
+        </div>
+
+    </div>
+    <!--LAYOUT-->
+    <div class="layout">
+        <i class="fa-solid fa-bars menu-mobile__open"></i>
+
+        <!--Entire Page-->
+        <main class="layout__complete">
+            <!--MENU-->
+            <section class="layout__menu">
+                <div class="menu__content">
+
+                </div>
+
+            </section>
+
+            <!--LANDING-->
+            <section class="layout__landing">
+
+            </section>
+            <!-- COUNTDOWN -->
+            <section class="layout__countdown">
+                <div class="countdown__numbers">
+                    <div class="countdown__info">
+                        <p id="days" class="countdown__number">00</p>
+                        <p class="countdown__type">días</p>
+                    </div>
+                    <div class="countdown__info">
+                        <p id="hours" class="countdown__number">00</p>
+                        <p class="countdown__type">horas</p>
+                    </div>
+                    <div class="countdown__info">
+                        <p id="minutes" class="countdown__number">00</p>
+                        <p class="countdown__type">mins</p>
+                    </div>
+                    <div class="countdown__info">
+                        <p id="seconds" class="countdown__number">00</p>
+                        <p class="countdown__type">secs</p>
+                    </div>
+                </div>
+            </section>
+            <!--THANK YOU-->
+            <section class="layout__thankyou">
+                <p class="thankyou__text">Gracias por habernos acompañado</p>
+                <p class="thankyou__names">Fer & Susy</p>
+            </section>
+            <!--MAPS-->
+            <section class="layout__maps">
+                <div class="maps__map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14402.576879834753!2d-103.56475442647934!3d25.516909472643157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x869027445bb7ea55%3A0x8e4c81e242116194!2sHacienda%20Mi%20Ranchito!5e0!3m2!1ses-419!2smx!4v1754438390425!5m2!1ses-419!2smx"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                </div>
+
+            </section>
+
+            <!--RSVP-->
+            <section class="layout__rsvp">
+                <div class="rsvp__letters">
+                    <p class="rsvp__letter">RSVP</p>
+                </div>
+                <input class="rsvp__input" type="text" id="rsvp-code" placeholder="Ingresa tu código personal">
+                <div class="rsvp__button">
+                    <a class="rsvp__confirm" id="rsvp-confirm" href="#">Ingresar</a>
+                </div>
+                <p id="rsvp-error" style="color: red; display: none; text-align: center; font-size: 3rem;">Código
+                    inválido</p>
+                <div class="rsvp__info">
+                    <p class="rsvp__description">Favor de confirmar antes de Sep 27</p>
+                </div>
+
+            </section>
+
+            <!--FORMS-->
+            <!-- Formulario oculto -->
+            <section class="layout__forms" style="display: none;">
+                <!-- Overlay oscuro -->
+                <div class="modal-overlay" id="modalOverlay">
+                    <!-- Contenedor del modal -->
+                    <div class="modal-content">
+                        <p class="forms__name"><span class="forms__name-type" id="invitado-nombre"></span></p>
+                        <p class="forms__invitations"><span class="forms__invitations-type" id="invitado-pases"></span>
+                        </p>
+
+                        <!-- Aquí puedes poner el <iframe> o lo que desees -->
+                        <iframe id="google-form"
+                            src="https://docs.google.com/forms/d/e/1FAIpQLSeRJ4kSBwxe-ux0s0E0ubQOPW3Qfg1vrQ0rBEMsLvvVJzG35g/viewform?embedded=true"
+                            width="100%" height="600" frameborder="0" marginheight="0"
+                            marginwidth="0">Cargando…</iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!--CONTACT-->
+            <section class="layout__contact">
+
+            </section>
+
+            <!--CALENDAR-->
+            <section class="layout__calendar">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Fernando+%26+Susana&dates=20251012T210000Z/20251013T030000Z&details=¡Acompáñanos+a+celebrar+nuestro+gran+día!&location=Carretera+Durango-Mazatlán+Km.242+Ejido+Los+Ángeles,+35181+Lerdo,+Dgo.&sf=true&output=xml"
+                    target="_blank" class="calendar__btn">
+                    Agregar al calendario 📅
+                </a>
+            </section>
+
+            <!--GALLERY-->
+            <section class="layout__gallery">
+            </section>
+
+            <!--SPOTIFY-->
+            <section class="layout__spotify">
+                <iframe data-testid="embed-iframe" style="border-radius:12px"
+                    src="https://open.spotify.com/embed/playlist/3w9THUphE7mxegKlyzOaLv?utm_source=generator"
+                    width="100%" height="352" frameBorder="0" allowfullscreen=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"></iframe>
+            </section>
+            <!--GIFTS-->
+            <section class="layout__gifts">
+                <div class="title__wrapper">
+                    <div class="title__display">
+                        <p class="title__subtitle">Gifts</p>
+                    </div>
+                </div>
+                <div class="gifts__display">
+                    <div class="gifts__item">
+                        <p class="gifts__title">Mesa de Regalos</p>
+                        <p class="gifts__type">Liverpool</p>
+                        <i class="fa-solid fa-gift gift__i"></i>
+                        <a class="gifts__link"
+                            href="https://mesaderegalos.liverpool.com.mx/?gclsrc=aw.ds&gad_source=1&gad_campaignid=12463324257&gbraid=0AAAAABmIDJ3yn45J61GC60JRKH3HBPhUV&gclid=Cj0KCQjwtMHEBhC-ARIsABua5iRQ3eToowS5sVBnIZxRbbS4tIyvuP7g31XHqnfMleaUKkC0FX2h7QkaArDnEALw_wcB">Ir
+                            a la Lista</a>
+                    </div>
+                    <div class="gifts__item">
+                        <p class="gifts__title">Mesa de Regalos</p>
+                        <p class="gifts__type">Amazon</p>
+                        <i class="fa-solid fa-cart-shopping gift__i"></i>
+                        <a class="gifts__link"
+                            href="https://mesaderegalos.liverpool.com.mx/?gclsrc=aw.ds&gad_source=1&gad_campaignid=12463324257&gbraid=0AAAAABmIDJ3yn45J61GC60JRKH3HBPhUV&gclid=Cj0KCQjwtMHEBhC-ARIsABua5iRQ3eToowS5sVBnIZxRbbS4tIyvuP7g31XHqnfMleaUKkC0FX2h7QkaArDnEALw_wcB">Ir
+                            a la Lista</a>
+                    </div>
+                    <div class="gifts__item">
+                        <p class="gifts__title">Donaciones</p>
+                        <p class="gifts__type">BBVA Bancomer</p>
+                        <i class="fa-solid fa-envelope gift__i"></i>
+                        <div class="bank__number">
+                            <p class="bank__num" id="bankText">4152 4242 4242 4242</p>
+                            <i class="fa-regular fa-clone" id="copyIcon" title="Copiar número"></i>
+                        </div>
+                        <p class="gifts__titular">Fernando Montes de Oca</p>
+
+                    </div>
+
+                </div>
+                <p class="gifts__text">
+                    Tu presencia es nuestro mayor regalo, pero si desean tener un detalle para ayudarnos a comenzar
+                    nuestro matrimonio lo agradecemos profundamente
+                </p>
+
+            </section>
+            <!--MESSAGE-->
+            <section class="layout__message">
+                <div class="title__wrapper">
+                    <div class="title__display">
+                        <p class="title__subtitle">Deja un Mensaje</p>
+                    </div>
+                </div>
+                <div class="message__form">
+                    <input type="text" class="message__input" placeholder="Escribe tu mensaje aquí">
+                    <button class="message__button">Enviar</button>
+                </div>
+                <div class="message__messages"></div>
+            </section>
+
+            <!--FAQS-->
+            <section class="layout__faqs" id="faqs">
+                <div class="title__wrapper">
+                    <div class="title__display">
+                        <p class="title__subtitle">FAQs</p>
+                    </div>
+                </div>
+                <div class="subtitle__display">
+                    <img src="./assets/img/detail2.png" alt="subtitledetail" class="subtitle__detail" />
+                    <p class="subtitle__title">FAQs</p>
+                    <p class="subtitle__subtitle">TODA LA INFORMACIÓN QUE NECESITAS SABER</p>
+                    <p class="subtitle__description">Recuerda checar las preguntas frecuentes si te queda alguna duda.
+                    </p>
+                </div>
+
+                <div class="faqs__container">
+                    <div class="faqs__item">
+                        <div class="faqs__question">
+                            <span>¿Qué incluye el paquete?</span>
+                            <span class="faq__icon">+</span>
+                        </div>
+                        <div class="faqs__answer">
+                            <p>Incluye diseño personalizado, dominio, y soporte técnico durante 3 meses.</p>
+                        </div>
+                    </div>
+
+                    <div class="faqs__item">
+                        <div class="faqs__question">
+                            <span>¿Cuánto tarda el desarrollo?</span>
+                            <span class="faq__icon">+</span>
+                        </div>
+                        <div class="faqs__answer">
+                            <p>Generalmente entre 7 y 14 días hábiles, dependiendo de la carga de trabajo.</p>
+                        </div>
+                    </div>
+                    <div class="faqs__item">
+                        <div class="faqs__question">
+                            <span>¿Pueden venir niños?</span>
+                            <span class="faq__icon">+</span>
+                        </div>
+                        <div class="faqs__answer">
+                            Claro que sí, pero estarán en una habitación dentro del salón, donde les
+                            darán comida y actividades mientras la fiesta pasa. Ellos no tienen que cumplir con el dress
+                            code.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+            <!--Schedule-->
+            <section class="layout__schedule">
+
+            </section>
+            <!--DOWNLOAD-->
+            <section class="layout__download">
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

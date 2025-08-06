@@ -1,0 +1,374 @@
+/*VARIABLES*/
+:root {
+    --mx-width: 1320px;
+    --color-strong: #383816;
+    --color-title: #414141;
+    --color-line: #E5E5E5;
+    --color-hover: #D4AF37;
+    --color-detail: #8a8782;
+    --color-letters: #a5a4a4;
+    --color-layout: #fcfaf6;
+    --color-back: #585858;
+    --color-text-body: #525260;
+
+}
+
+/*ESTILOS GENERALES*/
+html {
+    font-size: 62.5%;
+    /*definimos el rem*/
+    overflow-x: hidden;
+    /*esto significa que todo lo que sobre salga en x se esconda*/
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+
+    font-size: 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-body);
+}
+
+
+/*ESTRUCTURA LAYOUT*/
+
+.layout {
+    width: 100%; /* ocupa todo el ancho disponible */
+    /* nunca pasa de tu variable (1320px) */
+
+    min-width: auto;
+    /* quita el min-width:1200px original */
+    box-sizing: border-box;
+    /* paddings/borders no suman ancho extra */
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+}
+
+/*Boton de responsive*/
+.menu-mobile__open{
+    position: fixed;
+    z-index: 1000;
+    cursor: pointer;
+    right: 0;
+    margin: 2rem;
+
+}
+
+.menu-mobile {
+    visibility: hidden;
+    opacity: 0;
+
+    position: fixed;
+    z-index: 10;
+    width: 30rem;
+    height: 100%;
+    background-color: var(--color-detail);
+    top: 0;
+    left: -300px;
+    transition: all 300ms ease-in-out;
+    padding: 5rem 1rem;
+    padding-top: 0;
+    box-shadow: 0px 0px 85px 50px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+.menu-mobile--show {
+    visibility: visible;
+    opacity: 1;
+    left: 0;
+}
+
+
+
+
+/*ESTILOS MENU NAVEGACION Y CABECERA DE LA WEB*/
+
+/*MENU*/
+
+
+/*LANDING*/
+
+/*COUNTDOWN*/
+.layout__countdown {
+    width: 50rem;
+    padding: 1rem;
+}
+
+.countdown__numbers {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    border: 2px solid var(--color-detail);
+    padding: 1rem;
+}
+
+.countdown__info {
+    border: 2px solid var(--color-detail);
+    width: 100%;
+    color: var(--color-detail);
+}
+
+.countdown__number {
+    font-size: 4rem;
+    transition: all 0.4s ease ease-in-out;
+}
+/*THANKYOU*/
+.layout__thankyou {
+  display: none;
+  transition: opacity 0.6s ease;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.layout__thankyou.show {
+  display: block;
+  opacity: 1;
+}
+/*MAPS*/
+/*CALENDAR*/
+
+
+
+/*RSVP*/
+.layout__rsvp {
+    width: 100;
+    border: 1px solid var(--color-back);
+}
+
+.rsvp__letters {
+    border: 1px solid var(--color-back);
+}
+
+.rsvp__letter {
+    color: var(--color-back);
+    font-family: 'Ephesis', serif;
+    font-size: 20rem;
+    line-height: 1;
+    text-align: center;
+}
+
+.rsvp__button {
+    background-color: var(--color-back);
+    border: 1px solid var(--color-back);
+
+}
+
+.rsvp__confirm {
+    color: var(--color-layout);
+    font-family: 'Ephesis', serif;
+    text-align: center;
+    font-size: 9rem;
+}
+
+.rsvp__info {
+    text-align: center;
+    padding: 1rem;
+}
+
+.rsvp__input {
+    font-size: 3rem;
+    padding: 2rem;
+    width: 100%;
+}
+
+/*FORMS*/
+/* Fondo oscuro semitransparente que cubre toda la pantalla */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* sombra oscura */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Contenedor del contenido del modal */
+.modal-content {
+    background: var(--color-letters);
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 90%;
+    width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Animación suave al aparecer */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        padding: 1rem;
+    }
+}
+
+.forms__name-type {
+    font-size: 4rem;
+}
+
+.forms__invitations-type {
+    font-size: 3rem;
+
+}
+/*CONTACT*/
+/*CALENDAR*/
+/*GALLERY*/
+/*SPOTIFY*/
+.layout__spotify {
+    width: 100%;
+    padding: 5rem;
+}
+
+/*GIFTS*/
+.gifts__display{
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+}
+.gifts__item{
+    border: 1px solid var(--color-back);
+}
+.bank__number {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.fa-clone {
+    cursor: pointer;
+}
+
+#copyIcon.copied {
+    color: var(--color-subtitles);
+    transform: scale(1.2);
+    transition: all 0.3s ease;
+}
+/*MESSAGE*/
+.message__message {
+  background-color: #f0f0f0;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  max-width: 400px;
+}
+
+.message__text {
+  font-size: 1rem;
+  color: #333;
+  margin: 0;
+}
+
+.message__timestamp {
+  font-size: 0.7rem;
+  color: #999;
+  float: right;
+}
+
+/*FAQs*/
+.layout__faqs {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.faqs__container {
+    max-width: 60rem;
+    margin: auto;
+}
+
+.faqs__item {
+    border-bottom: 1px solid var(--color-detail);
+    padding: 0.5rem 0;
+}
+
+.faqs__question {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    text-transform: uppercase;
+    color: var(--color-subtitle);
+    font-size: 1.5rem;
+}
+
+.faq__icon {
+    transition: transform 0.3s ease;
+    font-size: 3rem;
+    color: var(--color-detail);
+    line-height: 0.9;
+}
+
+.faqs__item.open .faq__icon {
+    transform: rotate(45deg);
+}
+
+.faqs__answer {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    text-align: left;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-text);
+
+
+}
+
+.faqs__item.open .faqs__answer {
+    opacity: 1;
+}
+
+
+.faqs__display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+
+.faqs__qtext {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
